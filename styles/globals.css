@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+:root {
+  --blue: #5348e8;
+  --font-eudo-sans: 
+}
+
+body {
+  font-family: var(--font-eudo-sans), system-ui, sans-serif;
+  font-weight: 500;
+}
+html {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+body {
+  -webkit-font-smoothing: antialiased; /* Chrome, Safari */
+  -moz-osx-font-smoothing: grayscale; /* Firefox di Mac */
+}
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1; /* Warna handle */
+  border-radius: 4px; /* Membuat handle rounded */
+  border: 1px solid #e2e8f0; /* Border handle */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-corner {
+  background: #f8fafc;
+}
+
+.thin-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.medium-scrollbar::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+.thick-scrollbar::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+.ultra-thin-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.ultra-thin-scrollbar::-webkit-scrollbar-thumb {
+  background: #6366f1;
+  border-radius: 2px;
+  border: none;
+}
+
+html {
+  scrollbar-width: thin; /* Firefox: scrollbar tipis */
+  scrollbar-color: var(--blue) #fff; /* Firefox: warna thumb & track */
+}
+
+aside > * {
+  scrollbar-width: none; /* Firefox: hilangkan scrollbar di sidebar */
+}
+
+html::-webkit-scrollbar {
+  width: 8px; /* Setara dengan 'thin' */
+  height: 8px;
+}
+
+html::-webkit-scrollbar-track {
+  background: #f8fafc; /* Track color (sama dengan Firefox) */
+}
+
+html::-webkit-scrollbar-thumb {
+  background: var(--blue); /* Thumb color (sama dengan Firefox) */
+  border-radius: 4px; /* Rounded corners */
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: var(--blue-dark);
+}
+
+aside > * {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+aside > *::-webkit-scrollbar {
+  display: none;
+}
+
+html::-webkit-scrollbar {
+  width: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: #f8fafc;
+  border-radius: 5px;
+}
+
+html::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #cbd5e1, #94a3b8);
+  border-radius: 5px;
+  border: 1px solid #e2e8f0;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #6366f1, #64748b);
+}
+
+
+@layer base {
+  .linear-purple, .title-pndidik, .gradient-alumni, .tombol-berita {
+    background: linear-gradient(to left, #8743FF 0%, #4136F1 100%);
+  }
+  .nama-dan-foto{
+    background-color: #8743FF;
+  }
+}
+
+
+@config "../tailwind.config.js";

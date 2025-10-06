@@ -1,0 +1,119 @@
+:root {
+  --size: 35px;
+  --line: 1px;
+  --off-white: #e9e6f0;
+  --white: #ffffff;
+  --gray-6: #f7f7f7;
+}
+
+.pendidik-section {
+  position: relative;
+  color: var(--indigo-dark);
+  background-color: var(--white);
+  gap: 40px;
+  padding: 40px;
+  overflow: hidden;
+}
+.pendidik-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+        to right,
+        var(--gray-6) var(--line),
+        transparent 0
+      )
+      0 0 / var(--size) var(--size),
+    linear-gradient(to bottom, var(--gray-6) var(--line), transparent 0) 0 0 /
+      var(--size) var(--size),
+    var(--white);
+}
+.alumni-section > *,
+.pendidik-section > * {
+  position: relative;
+  z-index: 1;
+}
+.pendidik-section h1 {
+  text-align: center;
+  font-size: 2em;
+  font-weight: 800;
+}
+.grid-foto {
+  display: grid;
+  padding: 20px;
+  padding-top: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  place-items: center;
+  margin: 0 auto;
+}
+.nama-dan-foto {
+  border-radius: 20px;
+  width: 280px;
+  height: 350px;
+  overflow: hidden;
+  position: relative;
+}
+.nama-dan-foto img {
+  filter: grayscale(100%);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.nama-dan-foto::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: linear-gradient(
+    to top,
+    rgba(83, 72, 232, 0.9) 0%,
+    rgba(83, 72, 232, 0.7) 30%,
+    rgba(83, 72, 232, 0.3) 60%,
+    transparent 100%
+  );
+  z-index: 1;
+}
+.nama-dan-foto::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(
+    to top,
+    rgba(83, 72, 232, 0.4) 0%,
+    transparent 100%
+  );
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 2;
+}
+.nama-guru-dan-info {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  color: var(--off-white);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  text-align: left;
+}
+.nama-guru-dan-info h3 {
+  margin: 0 0 5px 0;
+  font-size: 1.2em;
+  font-weight: 600;
+  text-shadow: 0 2px 8px rgba(83, 72, 232, 0.7);
+}
+.nama-guru-dan-info p {
+  margin: 0;
+  font-size: 0.9em;
+  text-shadow: 0 1px 4px rgba(83, 72, 232, 0.6);
+}
