@@ -24,6 +24,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const handelLogout = () => {
     try {
       logoutMutation.mutate();
+      dispatch(closeModals("logout_confirmation"))
     } catch (error) {
       console.error(error);
       throw error;

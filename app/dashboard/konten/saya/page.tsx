@@ -6,12 +6,12 @@ import DeleteModal from '@/components/moleculs/modals/delete-modal';
 import TableBerita, { Column, Row } from '@/components/organism/tables/table-berita';
 import { useBerita } from '@/hooks/datasource/useBerita';
 import { useAppDispatch, useAppSelector } from '@/hooks/useAppDispatch';
+import { useNavigationWithProgress } from '@/hooks/useNavigationWithProgress';
 import { closeModals } from '@/libs/features/ModalSlice';
-import { useRouter } from 'next/navigation';
 import React from 'react'
 
 const Page = () => {
-    const router = useRouter();
+    const router = useNavigationWithProgress();
     const modal = useAppSelector((state) => state.modals);
     const dispatch = useAppDispatch();
     const { dataBeritaSaya, isLoading, isError, error, refetch } = useBerita();

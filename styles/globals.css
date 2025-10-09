@@ -2,7 +2,6 @@
 
 :root {
   --blue: #5348e8;
-  --font-eudo-sans: 
 }
 
 body {
@@ -133,15 +132,16 @@ html::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(180deg, #6366f1, #64748b);
 }
 
-
 @layer base {
-  .linear-purple, .title-pndidik, .gradient-alumni, .tombol-berita {
-    background: linear-gradient(to left, #8743FF 0%, #4136F1 100%);
+  .linear-purple,
+  .title-pndidik,
+  .gradient-alumni,
+  .tombol-berita {
+    background: linear-gradient(to left, #8743ff 0%, #4136f1 100%);
   }
-  .nama-dan-foto{
-    background-color: #8743FF;
+  .nama-dan-foto {
+    background-color: #8743ff;
   }
 }
-
 
 @config "../tailwind.config.js";

@@ -5,11 +5,12 @@ import { store, persistor } from '@/libs/store';
 import * as React from "react";
 import { HeroUIProvider } from "@heroui/system";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useRouter } from "next/navigation";
+// import { useRouter } from 'nextjs-toploader';
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 import { ToastProvider } from "@heroui/toast";
 import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/lib/integration/react";
+import { useRouter } from "next/navigation";
 
 export interface ProvidersProps {
   children: React.ReactNode;

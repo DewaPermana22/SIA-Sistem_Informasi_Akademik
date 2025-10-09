@@ -3,7 +3,9 @@ import { Metadata, Viewport } from "next";
 import clsx from "clsx";
 import { Providers } from "./providers";
 import { siteConfig } from "@/config/site";
+import NextTopLoader from "nextjs-toploader";
 import { fontEudoSans, fontAuthorSans } from "@/config/fonts";
+import ProgressHandler from "@/components/atoms/progress-handler";
 
 export const metadata: Metadata = {
   title: {
@@ -38,6 +40,16 @@ export default function RootLayout({
         )}
       >
         <Providers themeProps={{ attribute: "class", defaultTheme: "light" }}>
+          <NextTopLoader
+            color="#5348e8"
+            initialPosition={0.08}
+            crawlSpeed={200}
+            height={3}
+            crawl={true}
+            showSpinner={false}
+            easing="ease"
+            speed={200} />
+          <ProgressHandler />
           {children}
         </Providers>
       </body>

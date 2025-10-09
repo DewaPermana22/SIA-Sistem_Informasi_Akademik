@@ -244,3 +244,4 @@ D:\Project Archieve\WEBSITE\sistem_informasi_akademik\sia-api-cs\obj\Debug\net8.
 D:\Project Archieve\WEBSITE\sistem_informasi_akademik\sia-api-cs\bin\Debug\net8.0\AutoMapper.dll
 D:\Project Archieve\WEBSITE\sistem_informasi_akademik\sia-api-cs\bin\Debug\net8.0\AutoMapper.Extensions.Microsoft.DependencyInjection.dll
 D:\Project Archieve\WEBSITE\sistem_informasi_akademik\sia-api-cs\bin\Debug\net8.0\sia-api-cs.staticwebassets.runtime.json
+D:\Project Archieve\WEBSITE\sistem_informasi_akademik\sia-api-cs\obj\Debug\net8.0\sia-api-cs.sourcelink.json

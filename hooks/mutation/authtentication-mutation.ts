@@ -4,10 +4,10 @@ import { getRedirectPathBasedOnRole } from "@/libs/utils/get_redirect_path";
 import { AuthRequestType } from "@/types/auth.types";
 import { addToast } from "@heroui/toast";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { useRouter } from "next/navigation";
+import { useNavigationWithProgress } from "../useNavigationWithProgress";
 
 export const useAuthMutation = () => {
-  const router = useRouter();
+  const router = useNavigationWithProgress();
 
   return useMutation({
     mutationFn: async (credentials: AuthRequestType) => {
@@ -61,7 +61,7 @@ export const useAuthCheck = () => {
 };
 
 export const useLogoutMutation = () => {
-  const router = useRouter();
+  const router = useNavigationWithProgress();
 
   return useMutation({
     mutationFn: authService.logout,
