@@ -81,7 +81,7 @@ const menuItems: MenuItem[] = [
         text: "Data Siswa",
         icon: "UsersRound",
         type: "item",
-        path: "/dashboard/kelas-siswa",
+        path: "/dashboard/kelas",
         roles: [1, 2, 3],
       },
       {

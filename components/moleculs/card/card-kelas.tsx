@@ -1,3 +1,4 @@
+import { Button } from "@heroui/button";
 import { ChevronRight, GraduationCapIcon, User, Users } from "lucide-react";
 import React from "react";
 
@@ -61,13 +62,13 @@ const CardKelas = ({
         </div>
       </div>
 
-      <button
-        onClick={onDetail}
+      <Button
+        onPress={onDetail}
         className="w-full bg-[var(--blue)] text-white py-3 px-4 rounded-md transition-all duration-300 hover:bg-indigo-700 cursor-pointer flex items-center justify-center space-x-2 group"
       >
         <span className="text-sm">Lihat Detail</span>
         <ChevronRight className="w-5 h-5 duration-200" />
-      </button>
+      </Button>
     </div>
   );
 };
