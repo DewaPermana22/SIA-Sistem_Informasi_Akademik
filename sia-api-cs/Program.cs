@@ -7,6 +7,22 @@ using sia_api_cs.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddAuthorization(options =>
+{
+    // Policy berdasarkan RoleID
+    options.AddPolicy("Admin", policy => policy.RequireClaim("RoleID", "1"));
+
+    options.AddPolicy("Guru", policy => policy.RequireClaim("RoleID", "2"));
+
+    options.AddPolicy("Siswa", policy => policy.RequireClaim("RoleID", "3"));
+
+    // Policy kombinasi (Admin OR Guru)
+    options.AddPolicy("AdminOrGuru", policy => policy.RequireClaim("RoleID", "1", "2"));
+
+    // Policy kombinasi (Admin OR Guru OR Siswa)
+    options.AddPolicy("AllRoles", policy => policy.RequireClaim("RoleID", "1", "2", "3"));
+});
+
 builder
     .Services.AddControllers()
     .AddJsonOptions(x =>

@@ -1,5 +1,4 @@
 ﻿using System.IdentityModel.Tokens.Jwt;
-using System.Resources;
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
@@ -7,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using sia_api_cs.DTO.Authentication;
+using sia_api_cs.Helpers;
 using sia_api_cs.Models;
 
 namespace sia_api_cs.Controllers
@@ -133,7 +133,7 @@ namespace sia_api_cs.Controllers
             {
                 var user = await _db.Users.FirstOrDefaultAsync(usr => usr.Email == dto.email);
 
-                if (user == null || !BCrypt.Net.BCrypt.Verify(dto.password, user.Password))
+                if (user == null || !PasswordHelper.VerifyPassword(dto.password, user.Password))
                 {
                     return Unauthorized(new { message = "Invalid credentials" });
                 }

@@ -225,17 +225,76 @@ namespace sia_api_cs.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
+                    b.Property<string>("Agama")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("agama");
+
+                    b.Property<string>("Alamat")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("alamat");
+
+                    b.Property<int>("Angkatan")
+                        .HasColumnType("integer")
+                        .HasColumnName("angkatan");
+
                     b.Property<DateTime?>("CreatedAt")
                         .HasColumnType("timestamp(0) without time zone")
                         .HasColumnName("created_at");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("email");
+
+                    b.Property<string>("Foto")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("foto");
+
+                    b.Property<string>("JenisKelamin")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("jenis_kelamin");
 
                     b.Property<long>("KelasId")
                         .HasColumnType("bigint")
                         .HasColumnName("kelas_id");
 
+                    b.Property<string>("NamaAyah")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("nama_ayah");
+
+                    b.Property<string>("NamaIbu")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("nama_ibu");
+
+                    b.Property<string>("Nis")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("nis");
+
+                    b.Property<string>("Nisn")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("nisn");
+
+                    b.Property<string>("NoHp")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("no_hp");
+
                     b.Property<long>("SiswaId")
                         .HasColumnType("bigint")
                         .HasColumnName("siswa_id");
+
+                    b.Property<string>("TempatTanggalLahir")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("tempat_tanggal_lahir");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp(0) without time zone")
