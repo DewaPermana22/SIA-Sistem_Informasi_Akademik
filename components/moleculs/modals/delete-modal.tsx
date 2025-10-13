@@ -20,8 +20,8 @@ const DeleteModal = ({ isOpen, title, descriptionText, onClose }: deletModalProp
                 <p className='text-sm text-gray-600 text-justify'>{descriptionText}</p>
             </ModalBody>
             <ModalFooter>
-                <Button className='bg-[var(--blue)] text-white' onPress={onClose}>Delete</Button>
-                <Button color='danger' onPress={onClose}>Cancel</Button>
+                <Button className='bg-[var(--blue)] text-white' onPress={onClose}>Hapus</Button>
+                <Button color='danger' onPress={onClose}>Batal</Button>
             </ModalFooter>
         </ModalContent>
     </Modal>

@@ -6,7 +6,8 @@ interface ModalState {
 
 const initialState: ModalState = {
    logout_confirmation : false,
-   delete_confirmation : false
+   delete_confirmation : false,
+   add_siswa_modal : false,
 }
 
 

@@ -32,7 +32,14 @@ export function Providers({ children, themeProps }: ProvidersProps) {
 
   return (
     <HeroUIProvider navigate={router.push}>
-      <ToastProvider placement="top-center" />
+      <ToastProvider toastProps={{
+        variant: "solid",
+        classNames: {
+          title: "font-semibold text-sm md:text-base text-white",
+          content: "text-sm md:text-base text-white",
+          description: "text-white",
+        }
+      }} placement="top-center" />
       <NextThemesProvider {...themeProps}>
         <QueryClientProvider client={queryClient}>
           <Provider store={store}>

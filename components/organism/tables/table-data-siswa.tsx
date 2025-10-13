@@ -48,7 +48,6 @@ interface TableDataSiswaProps {
     columns: ColumnTableSiswa[];
     rows: RowTableSiswa[];
     isLoading?: boolean;
-    onAddNew?: () => void;
     onRowAction?: (row: RowTableSiswa) => void;
 }
 
@@ -56,7 +55,6 @@ const TableDataSiswa: React.FC<TableDataSiswaProps> = ({
     columns,
     rows,
     isLoading = false,
-    onAddNew,
     onRowAction
 }) => {
     const [searchQuery, setSearchQuery] = useState("");
@@ -195,7 +193,7 @@ const TableDataSiswa: React.FC<TableDataSiswaProps> = ({
                     />
                     <Button
                         className="bg-[var(--blue)] text-white"
-                        onPress={onAddNew}
+                        onPress={() => dispatch(openModals("add_siswa_modal"))}
                         startContent={<PlusIcon size={20}/>}
                     >
                         Tambah Siswa

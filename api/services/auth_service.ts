@@ -75,5 +75,6 @@ export const authService = {
 
   isAdmin: (userRoleId: number): boolean => userRoleId === 1,
   isGuru: (userRoleId: number): boolean => userRoleId === 2,
-  isSiswa: (userRoleId: number): boolean => userRoleId === 3,
+  isAlumni: (userRoleId: number): boolean => userRoleId === 3,
+  isSiswa: (userRoleId: number): boolean => userRoleId === 4,
 };

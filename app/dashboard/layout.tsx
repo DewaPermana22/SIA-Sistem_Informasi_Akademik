@@ -63,7 +63,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   };
 
   return (
-    <ProtectedRoute allowedRoles={[1, 2, 3]}>
+    <ProtectedRoute allowedRoles={[1, 2, 3, 4]}>
       <div className="flex h-screen overflow-hidden">
         <Sidebar
           onMenuClick={handleMenuClick}

@@ -37,7 +37,7 @@ const storage =
 const persistConfig = {
   key: "root",
   storage,
-  whitelist: ["menu", "sidebar"],
+  whitelist: ["sidbear"],
   migrate: (state: any) => {
     if (state?.menu && !Array.isArray(state.menu.menus)) {
       return Promise.resolve({

@@ -16,7 +16,6 @@ export default function Error({
 
   return (
     <>
-      {/* Background Gradient Effects - sama dengan not-found */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute -top-40 -left-40 w-80 h-80 bg-gradient-to-br from-indigo-400/30 to-purple-500/20 rounded-full blur-3xl animate-pulse"></div>
         <div
@@ -41,24 +40,22 @@ export default function Error({
         ></div>
       </div>
 
-      {/* Main Content */}
       <div
         style={{ minHeight: "calc(100vh - 100px)" }}
         className="relative z-10 flex flex-col justify-center items-center container mx-auto"
       >
-        <object className="w-xs" data="/svg/error.svg" type=""></object>
+        <object className="w-40 sm:w-xs" data="/svg/error.svg" type=""></object>
 
-        <div className="flex flex-col justify-center items-center space-y-4 mt-6">
+        <div className="flex flex-col justify-center items-center space-y-3 sm:space-y-4 mt-6">
           <h1 className="text-2xl lg:text-4xl font-author font-bold text-transparent bg-clip-text linear-purple">
             Oops!, Terjadi Kesalahan
           </h1>
 
-          <p className="text-sm text-center lg:text-lg text-gray-600 px-4">
+          <p className="text-xs sm:text-sm text-center lg:text-lg text-gray-600 px-4">
             Sepertinya ada yang tidak beres. Jangan khawatir, coba muat ulang halaman ini.
           </p>
 
           <Button
-            size="lg"
             radius="sm"
             onPress={() => reset()}
             className="linear-purple text-white"

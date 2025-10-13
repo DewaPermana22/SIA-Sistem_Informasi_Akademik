@@ -1,9 +1,11 @@
 "use client";
 
 import { GetSiswaIntoClass } from "@/api/services/siswa_service";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 export const useDataSiswa = (idKelas: number) => {
+  const queryClient = useQueryClient();
+
   const {
     data: dataSiswa,
     isLoading,

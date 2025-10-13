@@ -24,3 +24,22 @@ export interface UserData {
     role_id: number;
   };
 }
+
+export interface LoginFormData {
+  email: string;
+  password: string;
+}
+
+export interface PasswordValidation {
+  isValid: boolean;
+  errors: string[];
+}
+
+export interface LoginFormContextType {
+  formData: LoginFormData;
+  setFormData: (data: LoginFormData) => void;
+  isPasswordVisible: boolean;
+  togglePasswordVisibility: () => void;
+  passwordValidation: PasswordValidation;
+  isInvalidEmail: boolean;
+}

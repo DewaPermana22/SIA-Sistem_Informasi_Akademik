@@ -2,6 +2,7 @@
 
 import HeaderDashboardPages from '@/components/atoms/dashboard/header-dashboard'
 import { ProtectedRoute } from '@/components/Guard/ProtectedRoute';
+import AddSiswaModal from '@/components/moleculs/modals/add-siswa-modal';
 import DeleteModal from '@/components/moleculs/modals/delete-modal';
 import TableDataSiswa, { ColumnTableSiswa, RowTableSiswa } from '@/components/organism/tables/table-data-siswa';
 import { useDataSiswa } from '@/hooks/datasource/useDataSiswa';
@@ -9,6 +10,7 @@ import { useKelas } from '@/hooks/datasource/useKelas';
 import { useAppDispatch, useAppSelector } from '@/hooks/useAppDispatch';
 import { useNavigationWithProgress } from '@/hooks/useNavigationWithProgress';
 import { closeModals } from '@/libs/features/ModalSlice';
+import { replaceSpaceWithDash } from '@/libs/utils/string_formater';
 import { Button } from '@heroui/button';
 import { ArrowBigLeftDashIcon, RefreshCw } from 'lucide-react';
 import { useParams } from 'next/navigation';
@@ -19,14 +21,14 @@ const Page = () => {
   const { id } = useParams();
   const modal = useAppSelector((state) => state.modals);
   const dispatch = useAppDispatch();
-  const {dataKelas} = useKelas();
+  const { dataKelas } = useKelas();
 
   interface Kelas {
     id: number;
     namaKelas: string;
   }
 
-  const namaKelas : string = (dataKelas?.find((kelas: Kelas) => kelas.id === Number(id))?.namaKelas) || '';
+  const namaKelas: string = (dataKelas?.find((kelas: Kelas) => kelas.id === Number(id))?.namaKelas) || '';
 
   const kelasId = Number(id) || 0;
 
@@ -77,7 +79,7 @@ const Page = () => {
   ];
 
   const handleRowAction = (row: RowTableSiswa) => {
-    router.push(`/dashboard/siswa/edit/${row.id}`);
+    router.push(`/dashboard/kelas/${replaceSpaceWithDash(namaKelas, true)}/edit/siswa/${row.id}`);
   };
 
   const handleRefresh = () => {
@@ -85,10 +87,6 @@ const Page = () => {
   };
 
   const rows: RowTableSiswa[] = Array.isArray(dataSiswa) ? dataSiswa : [];
-
-  function handleAddNew(): void {
-    router.push('/dashboard/siswa/tambah');
-  }
 
   return (
     <ProtectedRoute allowedRoles={[1, 2]}>
@@ -101,12 +99,12 @@ const Page = () => {
           <div className="flex gap-2">
             <Button
               onPress={handleRefresh}
-              className='bg-[var(--green)] text-white'
+              className='text-white bg-purple-600'
+              isIconOnly
+              title='Refresh'
               startContent={<RefreshCw size={16} />}
               isLoading={isLoading}
-            >
-              Refresh
-            </Button>
+            />
             <Button
               onPress={router.back}
               className='bg-[var(--blue)] text-white'
@@ -121,7 +119,6 @@ const Page = () => {
           columns={columns}
           rows={rows}
           isLoading={isLoading}
-          onAddNew={handleAddNew}
           onRowAction={handleRowAction}
         />
       </main>
@@ -132,6 +129,7 @@ const Page = () => {
         descriptionText='Apakah anda yakin ingin menghapus data siswa ini?'
         onClose={() => dispatch(closeModals('delete_confirmation'))}
       />
+      <AddSiswaModal idKelas={kelasId} isOpen={modal.add_siswa_modal} onClose={() => dispatch(closeModals('add_siswa_modal'))} />
     </ProtectedRoute>
   );
 };

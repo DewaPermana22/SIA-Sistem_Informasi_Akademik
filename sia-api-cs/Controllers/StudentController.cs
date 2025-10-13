@@ -39,8 +39,8 @@ namespace sia_api_cs.Controllers
                     Name = dto.Username.Trim(),
                     Email = dto.Email.Trim(),
                     Password = PasswordHelper.GenerateAndHashDefaultPassword(dto.Username),
-                    RoleId = 3,
-                    StatusId = 1,
+                    RoleId = 4,
+                    StatusId = 2,
                     CreatedAt = DateTime.Now,
                     UpdatedAt = DateTime.Now,
                 };

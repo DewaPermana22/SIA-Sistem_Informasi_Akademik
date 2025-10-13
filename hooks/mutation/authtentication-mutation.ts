@@ -1,26 +1,33 @@
-'use client';
+"use client";
 import { authService } from "@/api/services/auth_service";
 import { getRedirectPathBasedOnRole } from "@/libs/utils/get_redirect_path";
 import { AuthRequestType } from "@/types/auth.types";
 import { addToast } from "@heroui/toast";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigationWithProgress } from "../useNavigationWithProgress";
+import { persistor } from "@/libs/store";
 
 export const useAuthMutation = () => {
   const router = useNavigationWithProgress();
+  const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: async (credentials: AuthRequestType) => {
       const loginResponse = await authService.login(credentials);
-
       await new Promise((resolve) => setTimeout(resolve, 100));
-
       const userData = await authService.validateSession();
-
       return { loginResponse, userData };
     },
 
-    onSuccess: ({ userData }) => {
+    onSuccess: async ({ userData }) => {
+      try {
+        await persistor.purge();
+        await new Promise((resolve) => setTimeout(resolve, 150));
+        await persistor.persist();
+      } catch (error) {}
+
+      await queryClient.invalidateQueries({ queryKey: ["auth-check"] });
+
       addToast({
         color: "success",
         title: "Login Berhasil!",
@@ -28,6 +35,7 @@ export const useAuthMutation = () => {
       });
 
       const redirectPath = getRedirectPathBasedOnRole(userData.data.role_id);
+      await new Promise((resolve) => setTimeout(resolve, 200));
       router.push(redirectPath);
       router.refresh();
     },
@@ -54,21 +62,33 @@ export const useAuthCheck = () => {
         return null;
       }
     },
-    staleTime: 5 * 60 * 1000,
+    staleTime: 0,
+    gcTime: 1000 * 60 * 5,
     retry: false,
-    refetchOnWindowFocus: false,
+    refetchOnWindowFocus: true,
+    refetchOnMount: true,
+    refetchOnReconnect: true,
   });
 };
 
 export const useLogoutMutation = () => {
   const router = useNavigationWithProgress();
+  const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: authService.logout,
-    onSuccess: () => {
+    onSuccess: async () => {
       if (typeof window !== "undefined") {
         sessionStorage.removeItem("user_data");
+        localStorage.removeItem("token");
       }
+
+      queryClient.clear();
+
+      try {
+        await persistor.purge();
+        await new Promise((resolve) => setTimeout(resolve, 150));
+      } catch (error) {}
 
       addToast({
         color: "success",
@@ -76,14 +96,24 @@ export const useLogoutMutation = () => {
         description: "Sampai jumpa!",
       });
 
-      router.push("/login");
-      router.refresh();
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      window.location.href = "/login";
     },
-    onError: () => {
+
+    onError: async () => {
       if (typeof window !== "undefined") {
         sessionStorage.removeItem("user_data");
+        localStorage.removeItem("token");
       }
-      router.push("/login");
+
+      queryClient.clear();
+
+      try {
+        await persistor.purge();
+        await new Promise((resolve) => setTimeout(resolve, 150));
+      } catch (error) {}
+
+      window.location.href = "/login";
     },
   });
 };
