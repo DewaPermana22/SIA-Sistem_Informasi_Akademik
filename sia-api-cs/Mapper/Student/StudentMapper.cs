@@ -38,15 +38,6 @@ public class StudentMapper : Profile
                             : "Kelas tidak tersedia"
                     )
             )
-            // .ForMember(
-            //     dest => dest.,
-            //     opt =>
-            //         opt.MapFrom(src =>
-            //             src.Kelas != null && !string.IsNullOrEmpty(src.Kelas.Tingkat)
-            //                 ? src.Kelas.Tingkat
-            //                 : "Tingkat tidak tersedia"
-            //         )
-            // )
             .ForMember(
                 dest => dest.CreatedAt,
                 opt =>
@@ -75,30 +66,10 @@ public class StudentMapper : Profile
                     )
             )
             .ForMember(
-                dest => dest.Alamat,
-                opt =>
-                    opt.MapFrom(src =>
-                        !string.IsNullOrEmpty(src.Alamat)
-                            ? src.Alamat
-                            : "Alamat tidak tersedia"
-                    )
-            )
-            .ForMember(
                 dest => dest.NoHp,
                 opt =>
                     opt.MapFrom(src =>
-                        !string.IsNullOrEmpty(src.NoHp)
-                            ? src.NoHp
-                            : "Nomor HP tidak tersedia"
-                    )
-            )
-            .ForMember(
-                dest => dest.Email,
-                opt =>
-                    opt.MapFrom(src =>
-                        !string.IsNullOrEmpty(src.Email)
-                            ? src.Email
-                            : "Email tidak tersedia"
+                        !string.IsNullOrEmpty(src.NoHp) ? src.NoHp : "Tidak tersedia"
                     )
             );
     }

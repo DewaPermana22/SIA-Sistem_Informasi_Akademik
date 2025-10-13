@@ -6,11 +6,11 @@ namespace sia_api_cs.DTO.Request;
 public class UserRequest
 {
     [Required]
-    public string Username { get; set; }
+    public string? Username { get; set; }
 
     [Required]
-    public string Email { get; set; }
-  
+    public string? Email { get; set; }
+
     [Required]
     public int KelasId { get; set; }
 }
