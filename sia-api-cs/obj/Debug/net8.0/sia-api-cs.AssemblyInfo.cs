@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("sia-api-cs")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2c496662f98620d704fefc54ad28e85d9ee82d31")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+743e8a244fb2fac4407a6e7eb18354f72725f7cc")]
 [assembly: System.Reflection.AssemblyProductAttribute("sia-api-cs")]
 [assembly: System.Reflection.AssemblyTitleAttribute("sia-api-cs")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

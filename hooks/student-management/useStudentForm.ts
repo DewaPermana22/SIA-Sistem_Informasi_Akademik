@@ -1,15 +1,15 @@
 import { useState, useCallback } from "react";
-import { useParams } from "next/navigation";
 import { StudentFormData } from "@/types/student.types";
 import { usePhotoUpload } from "./usePhotoUpload";
 import { useNavigationWithProgress } from "../useNavigationWithProgress";
+import { useDetailDataSiswa } from "../datasource/siswa/useDetailDataSiswa";
 
 export const useStudentForm = () => {
-  const { siswa_id } = useParams();
   const router = useNavigationWithProgress();
-
+  const {detailDataSiswa} = useDetailDataSiswa();
+  
   const [formData, setFormData] = useState<StudentFormData>({
-    namaSiswa: "",
+    namaSiswa: detailDataSiswa ? detailDataSiswa.namaSiswa : "",
     emailSiswa: "",
     nisn: "",
     nis: "",

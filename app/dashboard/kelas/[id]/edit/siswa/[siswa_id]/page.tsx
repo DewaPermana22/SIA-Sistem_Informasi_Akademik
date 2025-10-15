@@ -26,11 +26,6 @@ const page = () => {
     handleRemovePhoto
   } = useStudentForm()
 
-  const handleFormSubmit = useCallback((e: React.FormEvent) => {
-    e.preventDefault()
-    // handleSubmit()
-  }, [handleSubmit])
-
   return (
     <ProtectedRoute allowedRoles={[2]}>
       <main className="flex flex-col gap-7">

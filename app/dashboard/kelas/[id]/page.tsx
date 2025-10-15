@@ -5,7 +5,7 @@ import { ProtectedRoute } from '@/components/Guard/ProtectedRoute';
 import AddSiswaModal from '@/components/moleculs/modals/add-siswa-modal';
 import DeleteModal from '@/components/moleculs/modals/delete-modal';
 import TableDataSiswa, { ColumnTableSiswa, RowTableSiswa } from '@/components/organism/tables/table-data-siswa';
-import { useDataSiswa } from '@/hooks/datasource/useDataSiswa';
+import { useDataSiswa } from '@/hooks/datasource/siswa/useDataSiswa';
 import { useKelas } from '@/hooks/datasource/useKelas';
 import { useAppDispatch, useAppSelector } from '@/hooks/useAppDispatch';
 import { useNavigationWithProgress } from '@/hooks/useNavigationWithProgress';
