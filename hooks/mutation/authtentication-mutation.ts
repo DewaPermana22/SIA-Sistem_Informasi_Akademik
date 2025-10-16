@@ -1,5 +1,5 @@
 "use client";
-import { authService } from "@/api/services/auth_service";
+import { authService } from "@/application/services/auth_service";
 import { getRedirectPathBasedOnRole } from "@/libs/utils/get_redirect_path";
 import { AuthRequestType } from "@/types/auth.types";
 import { addToast } from "@heroui/toast";

@@ -1,4 +1,4 @@
-import { authService } from "@/api/services/auth_service";
+import { authService } from "@/application/services/auth_service";
 
 const getRoleName = (roleId: number) => {
   if (authService.isAdmin(roleId)) return "Admin";

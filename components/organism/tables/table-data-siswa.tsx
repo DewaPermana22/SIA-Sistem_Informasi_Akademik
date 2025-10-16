@@ -8,55 +8,14 @@ import { Spinner } from "@heroui/spinner";
 import { Chip } from "@heroui/chip";
 import React, { useState, useMemo } from 'react';
 import { Image } from "@heroui/image";
-import { EllipsisVerticalIcon, PlusIcon, SearchIcon, UserIcon } from "lucide-react";
+import { EllipsisVerticalIcon, PlusIcon, RefreshCw, SearchIcon, UserIcon } from "lucide-react";
 import { Dropdown, DropdownItem, DropdownMenu, DropdownTrigger } from "@heroui/dropdown";
 import { useAppDispatch } from "@/hooks/useAppDispatch";
 import { openModals } from "@/libs/features/ModalSlice";
+import { Avatar } from "@heroui/avatar";
+import { StudentRowTable, StudentTableProps } from "@/types/student.types";
 
-export type RowTableSiswa = {
-    id: number;
-    siswaId: number;
-    kelasId: number;
-    angkatan: number;
-    foto: string | null;
-    nisn: string | null;
-    nis: string | null;
-    jenisKelamin: string;
-    alamat: string;
-    noHp: string;
-    email: string;
-    tempatTanggalLahir: string | null;
-    agama: string | null;
-    namaAyah: string | null;
-    namaIbu: string | null;
-    createdAt: string;
-    updatedAt: string;
-    namaSiswa: string;
-    emailSiswa: string;
-    namaKelas: string;
-    action: string;
-};
-
-export type ColumnTableSiswa = {
-    key: keyof RowTableSiswa;
-    label: string;
-    sortable?: boolean;
-    width?: import("@react-types/table").ColumnSize | null;
-};
-
-interface TableDataSiswaProps {
-    columns: ColumnTableSiswa[];
-    rows: RowTableSiswa[];
-    isLoading?: boolean;
-    onRowAction?: (row: RowTableSiswa) => void;
-}
-
-const TableDataSiswa: React.FC<TableDataSiswaProps> = ({
-    columns,
-    rows,
-    isLoading = false,
-    onRowAction
-}) => {
+const TableDataSiswa= ({columns, rows, isLoading = false, onRowAction, functionRefresh} : StudentTableProps) => {
     const [searchQuery, setSearchQuery] = useState("");
     const [page, setPage] = useState(1);
     const rowsPerPage = 10;
@@ -82,26 +41,17 @@ const TableDataSiswa: React.FC<TableDataSiswaProps> = ({
         return filteredRows.slice(start, end);
     }, [filteredRows, page]);
 
-    const renderCell = (row: RowTableSiswa, columnKey: keyof RowTableSiswa) => {
+    const renderCell = (row: StudentRowTable, columnKey: keyof StudentRowTable) => {
         const cellValue = row[columnKey];
 
         switch (columnKey) {
             case "namaSiswa":
                 return (
                     <div className="flex items-center gap-3">
-                        {row.foto ? (
-                            <Image
-                                width={40}
-                                height={40}
-                                src={`http://localhost:5062/uploads/students/${row.foto}`}
-                                alt={row.namaSiswa}
-                                className="rounded-full object-cover"
-                            />
-                        ) : (
-                            <div className="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center">
-                                <UserIcon size={20} className="text-gray-500" />
-                            </div>
-                        )}
+                        <Avatar src={`http://localhost:5062/uploads/students/${row.foto}`}
+                            showFallback fallback={
+                                <UserIcon size={20} />
+                            } />
                         <div className="flex flex-col">
                             <p className="font-semibold">{row.namaSiswa}</p>
                             <p className="text-xs text-gray-500">{row.emailSiswa}</p>
@@ -191,13 +141,24 @@ const TableDataSiswa: React.FC<TableDataSiswaProps> = ({
                         onValueChange={setSearchQuery}
                         className="max-w-md"
                     />
-                    <Button
-                        className="bg-[var(--blue)] text-white"
-                        onPress={() => dispatch(openModals("add_siswa_modal"))}
-                        startContent={<PlusIcon size={20}/>}
-                    >
-                        Tambah Siswa
-                    </Button>
+                    <div className="flex gap-2 items-center flex-row-reverse">
+                        <Button
+                            onPress={functionRefresh}
+                            className='text-white bg-indigo-600'
+                            isIconOnly
+                            size="sm"
+                            title='Refresh'
+                            startContent={isLoading ? "" : <RefreshCw size={16} />}
+                            isLoading={isLoading}
+                        />
+                        <Button
+                            className="bg-[var(--blue)] text-white"
+                            onPress={() => dispatch(openModals("add_siswa_modal"))}
+                            startContent={<PlusIcon size={20} />}
+                        >
+                            Tambah Siswa
+                        </Button>
+                    </div>
                 </div>
             }
             selectionMode="single"
@@ -249,7 +210,7 @@ const TableDataSiswa: React.FC<TableDataSiswaProps> = ({
                     <TableRow key={row.id} className="cursor-pointer hover:bg-gray-50">
                         {(columnKey) => (
                             <TableCell>
-                                {renderCell(row, columnKey as keyof RowTableSiswa)}
+                                {renderCell(row, columnKey as keyof StudentRowTable)}
                             </TableCell>
                         )}
                     </TableRow>

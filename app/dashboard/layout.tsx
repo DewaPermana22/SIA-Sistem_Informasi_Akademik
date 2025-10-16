@@ -10,6 +10,7 @@ import LogoutModal from "@/components/moleculs/modals/logout-modal";
 import { closeModals } from "@/libs/features/ModalSlice";
 import { useLogoutMutation } from "@/hooks/mutation/authtentication-mutation";
 import NavbarDashboard from "@/components/moleculs/navbar-dashboard";
+import { closeSidebar } from "@/libs/features/SidebarSlice";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -68,7 +69,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <Sidebar
           onMenuClick={handleMenuClick}
           isOpen={isOpen}
-          onClose={() => { }}
+          onClose={() => dispatch(closeSidebar())}
         />
 
         <div className="flex-1 flex flex-col overflow-hidden">

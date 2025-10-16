@@ -5,7 +5,7 @@ import { ProtectedRoute } from '@/components/Guard/ProtectedRoute';
 import AddSiswaModal from '@/components/moleculs/modals/add-siswa-modal';
 import DeleteModal from '@/components/moleculs/modals/delete-modal';
 import TableDataSiswa, { ColumnTableSiswa, RowTableSiswa } from '@/components/organism/tables/table-data-siswa';
-import { useDataSiswa } from '@/hooks/datasource/siswa/useDataSiswa';
+import { useDataSiswa } from '@/hooks/datasource/siswa/useStudentData';
 import { useKelas } from '@/hooks/datasource/useKelas';
 import { useAppDispatch, useAppSelector } from '@/hooks/useAppDispatch';
 import { useNavigationWithProgress } from '@/hooks/useNavigationWithProgress';
@@ -79,7 +79,7 @@ const Page = () => {
   ];
 
   const handleRowAction = (row: RowTableSiswa) => {
-    router.push(`/dashboard/kelas/${replaceSpaceWithDash(namaKelas, true)}/edit/siswa/${row.id}`);
+    router.push(`/dashboard/kelas/${replaceSpaceWithDash(namaKelas, true)}/edit/siswa/${row.siswaId}`);
   };
 
   const handleRefresh = () => {
@@ -91,20 +91,11 @@ const Page = () => {
   return (
     <ProtectedRoute allowedRoles={[1, 2]}>
       <main className='flex flex-col gap-7'>
-        <div className='flex justify-between items-center'>
+        <div className='flex justify-between gap-5 sm:gap-0 items-center'>
           <HeaderDashboardPages
             title={`Data Siswa Kelas ${namaKelas}`}
             descriptionText="Sistem terpusat untuk mengelola data siswa dengan cepat dan terstruktur."
           />
-          <div className="flex gap-2">
-            <Button
-              onPress={handleRefresh}
-              className='text-white bg-purple-600'
-              isIconOnly
-              title='Refresh'
-              startContent={<RefreshCw size={16} />}
-              isLoading={isLoading}
-            />
             <Button
               onPress={router.back}
               className='bg-[var(--blue)] text-white'
@@ -112,12 +103,12 @@ const Page = () => {
             >
               Kembali
             </Button>
-          </div>
         </div>
 
         <TableDataSiswa
           columns={columns}
           rows={rows}
+          functionRefresh={handleRefresh}
           isLoading={isLoading}
           onRowAction={handleRowAction}
         />

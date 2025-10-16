@@ -11,12 +11,6 @@ const SidebarHeader = ({ classnames = "" } : SidebarHeaderType) => {
   const dispatch = useAppDispatch();
   const {isOpen} = useAppSelector(state => state.sidebar);
 
-  const handleClose = () => {
-    if (isOpen) {
-      dispatch(closeSidebar());
-    }
-  }
-
   return (
     <div className={`flex items-center flex-shrink-0 ${classnames}`}>
       <object
@@ -33,7 +27,7 @@ const SidebarHeader = ({ classnames = "" } : SidebarHeaderType) => {
         </span>
       </div>
       <X
-        onClick={handleClose}
+        onClick={() => dispatch(closeSidebar())}
         size={20}
         className="absolute xl:hidden block top-5 right-5 text-[var(--blue)] cursor-pointer"
       />

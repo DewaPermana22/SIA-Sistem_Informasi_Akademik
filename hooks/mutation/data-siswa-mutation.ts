@@ -3,7 +3,7 @@
 import {
   addSiswaToClass,
   addSiswaToClassParams,
-} from "@/api/services/siswa_service";
+} from "@/application/services/siswa_service";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 export const useAddSiswa = (idKelas: number) => {

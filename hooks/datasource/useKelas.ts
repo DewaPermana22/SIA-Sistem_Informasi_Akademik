@@ -1,5 +1,5 @@
 'use client'
-import { GetKelasIteach } from "@/api/services/kelas_service";
+import { GetKelasIteach } from "@/application/services/kelas_service";
 import { useQuery } from "@tanstack/react-query";
 
 export const useKelas = () => {

@@ -1,4 +1,4 @@
-import { authService } from "@/api/services/auth_service";
+import { authService } from "@/application/services/auth_service";
 import axios from "axios";
 
 const api = axios.create({

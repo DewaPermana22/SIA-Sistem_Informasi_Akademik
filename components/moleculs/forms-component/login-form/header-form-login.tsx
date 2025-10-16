@@ -14,7 +14,7 @@ const HeaderFormLogin = () => {
             />
             <div className="flex flex-col justify-center items-center">
                 <p className="font-eudo font-bold text-xl text-gray-700">
-                    Login SIM-RPL
+                    Login SIA-RPL
                 </p>
                 <p className="text-gray-500 leading-4 text-xs text-center">
                     Masuk ke sistem untuk mengakses fitur lengkap RPL

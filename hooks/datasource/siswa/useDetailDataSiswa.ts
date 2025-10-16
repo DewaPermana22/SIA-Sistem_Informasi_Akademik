@@ -1,6 +1,6 @@
 'use client'
 
-import { detailSiswa } from "@/api/services/siswa_service";
+import { detailSiswa } from "@/application/services/siswa_service";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 import { useEffect } from "react";

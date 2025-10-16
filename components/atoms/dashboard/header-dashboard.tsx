@@ -11,7 +11,7 @@ const HeaderDashboardPages = ({ title, descriptionText } : PropsComponent) => {
             <h1 className="text-gray-600 text-xl font-eudo font-bold">
                 {title}
             </h1>
-            <p className="text-indigo-600 text-sm">
+            <p className="text-indigo-600 text-sm xs:max-w-sm lg:w-full">
                 {descriptionText}
             </p>
         </div>

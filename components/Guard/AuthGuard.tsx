@@ -1,6 +1,6 @@
 'use client';
 import { useAuth } from '@/hooks/auth/useAuth';
-import { authService } from '@/api/services/auth_service';
+import { authService } from '@/application/services/auth_service';
 import { ReactNode } from 'react';
 
 interface AuthGuardProps {

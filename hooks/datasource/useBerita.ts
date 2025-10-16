@@ -1,5 +1,5 @@
 "use client";
-import { fetchBeritaSaya } from "@/api/services/berita_service";
+import { fetchBeritaSaya } from "@/application/services/berita_service";
 import { useQuery } from "@tanstack/react-query";
 
 export const useBerita = () => {
