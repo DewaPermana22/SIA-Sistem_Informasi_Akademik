@@ -368,37 +368,83 @@ namespace sia_api_cs.Controllers
 
         [HttpGet("classroom/{classroomId}")]
         [Authorize(Policy = "Guru")]
-        public async Task<IActionResult> GetStudentsByClassroom(int classroomId)
+        public async Task<IActionResult> GetStudentsByClassroom(
+            int classroomId,
+            int page = 1,
+            int limit = 10,
+            string query = ""
+        )
         {
             if (classroomId <= 0)
             {
                 return BadRequest(new { success = false, message = "Invalid classroom ID!" });
             }
 
-            var kelasSiswas = await _svc
-                .Db.KelasSiswas.Include(ks => ks.Siswa)
-                .Include(ks => ks.Kelas)
-                .Where(ks => ks.KelasId == classroomId)
-                .ToListAsync();
-
-            if (!kelasSiswas.Any())
+            try
             {
-                return NotFound(
-                    new { success = false, message = "No students found in this classroom!" }
+                var baseQuery = _svc
+                    .Db.KelasSiswas.Include(ks => ks.Siswa)
+                    .Include(ks => ks.Kelas)
+                    .Where(ks => ks.KelasId == classroomId);
+
+                if (!string.IsNullOrWhiteSpace(query))
+                {
+                    var normalizedQuery = query.Trim().ToLower();
+                    baseQuery = baseQuery.Where(ks =>
+                        (
+                            ks.Siswa != null
+                            && ks.Siswa.Name != null
+                            && ks.Siswa.Name.ToLower().Contains(normalizedQuery)
+                        )
+                        || (ks.Nisn != null && ks.Nisn.ToLower().Contains(normalizedQuery))
+                        || (ks.Nis != null && ks.Nis.ToLower().Contains(normalizedQuery))
+                        || (
+                            ks.Siswa != null
+                            && ks.Siswa.Email != null
+                            && ks.Siswa.Email.ToLower().Contains(normalizedQuery)
+                        )
+                        || (
+                            ks.Kelas != null
+                            && ks.Kelas.NamaKelas != null
+                            && ks.Kelas.NamaKelas.ToLower().Contains(normalizedQuery)
+                        )
+                    );
+                }
+
+                var totalData = await baseQuery.CountAsync();
+
+                var kelasSiswas = await baseQuery
+                    .Skip((page - 1) * limit)
+                    .Take(limit)
+                    .ToListAsync();
+
+                if (!kelasSiswas.Any())
+                {
+                    return NotFound(
+                        new { success = false, message = "No students found in this classroom!" }
+                    );
+                }
+
+                var responseData = _svc.Mapper.Map<List<StudentResponse>>(kelasSiswas);
+
+                return Ok(
+                    new
+                    {
+                        success = true,
+                        message = "Students retrieved successfully!",
+                        data = responseData,
+                        currentPage = page,
+                        dataPerPage = limit,
+                        totalData,
+                        totalPages = (int)Math.Ceiling(totalData / (double)limit),
+                    }
                 );
             }
-
-            var responseData = _svc.Mapper.Map<List<StudentResponse>>(kelasSiswas);
-
-            return Ok(
-                new
-                {
-                    success = true,
-                    message = "Students retrieved successfully!",
-                    data = responseData,
-                    count = responseData.Count,
-                }
-            );
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                return StatusCode(500, new { success = false, message = "Internal server error" });
+            }
         }
     }
 }

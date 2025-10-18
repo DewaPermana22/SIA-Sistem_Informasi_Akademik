@@ -43,7 +43,7 @@ export type SelectChangeHandler = (
   keys: SharedSelection
 ) => void;
 
-export type StudentRowTable = {
+export type Student = {
   id: number;
   siswaId: number;
   kelasId: number;
@@ -67,17 +67,10 @@ export type StudentRowTable = {
   action: string;
 };
 
-export type StudentColumnTable = {
-  key: keyof StudentRowTable;
-  label: string;
-  sortable?: boolean;
-  width?: import("@react-types/table").ColumnSize | null;
-};
-
-export interface StudentTableProps {
-  columns: StudentColumnTable[];
-  rows: StudentRowTable[];
-  isLoading?: boolean;
-  onRowAction?: (row: StudentRowTable) => void;
-  functionRefresh: () => void;
+export interface ApiResponse {
+  data: Student[];
+  currentPage: number;
+  dataPerPage: number;
+  totalData: number;
+  totalPages: number;
 }

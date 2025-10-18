@@ -1,7 +1,7 @@
-import { StudentRowTable } from "@/types/student.types";
+import { Student } from "@/types/student.types";
 
 export class FormatStudentDisplayUseCase {
-  execute(student: StudentRowTable): {
+  execute(student: Student): {
     displayName: string;
     displayPhone: string;
     displayNISN: string;
@@ -30,7 +30,7 @@ export class FormatStudentDisplayUseCase {
     return phone;
   }
 
-  private formatAddress(student: StudentRowTable): string {
+  private formatAddress(student: Student): string {
     const parts = [student.alamat];
 
     if (student.tempatTanggalLahir) {

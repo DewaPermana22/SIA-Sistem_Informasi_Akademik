@@ -1,119 +1,161 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useParams } from "next/navigation";
-import { useMemo } from "react";
+import { ApiResponse, Student } from "@/types/student.types";
+import { useState, useMemo, useCallback } from "react";
+import {
+  keepPreviousData,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { GetSiswaIntoClass } from "@/application/services/siswa_service";
-import { StudentRowTable } from "@/types/student.types";
-import { FilterStudentUseCase } from "@/application/usecases/student-usecase/filter-student.use-case";
-import { SortStudentsUseCase } from "@/application/usecases/student-usecase/sort-student-data.use-case";
-import { FormatStudentDisplayUseCase } from "@/application/usecases/student-usecase/format-student-display.use-case";
-import { ValidateStudentUseCase } from "@/application/usecases/student-usecase/validate-student.use-case";
+import { FormatStudentDisplayUseCase } from "@/application/usecases/student-usecase/management/format-student-display.use-case";
+import { ValidateStudentUseCase } from "@/application/usecases/student-usecase/management/validate-student.use-case";
 
-
-interface useStudentDataProps {
+interface UseStudentDataProps {
   idKelas?: number;
-  searchQuery?: string;
-  sortBy?: keyof StudentRowTable;
-  sortDirection?: 'asc' | 'desc';
+  initialItemsPerPage?: number;
+  initialSortBy?: keyof Student;
 }
 
 export const useStudentData = ({
   idKelas,
-  searchQuery = "",
-  sortBy = "namaSiswa",
-  sortDirection = "asc"
-}: useStudentDataProps) => {
+  initialItemsPerPage = 10,
+}: UseStudentDataProps) => {
   const queryClient = useQueryClient();
 
-  // Inisialisasi use cases
-  const filterUseCase = useMemo(() => new FilterStudentUseCase(), []);
-  const sortUseCase = useMemo(() => new SortStudentsUseCase(), []);
+  // state
+  const [searchQuery, setSearchQuery] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage] = useState(initialItemsPerPage);
+
+  // use case
   const formatUseCase = useMemo(() => new FormatStudentDisplayUseCase(), []);
   const validateUseCase = useMemo(() => new ValidateStudentUseCase(), []);
 
-  // Query untuk mendapatkan data siswa
   const {
-    data: rawDataSiswa,
+    data: apiResponse,
     isLoading,
     isError,
     error,
     refetch,
   } = useQuery({
-    queryKey: ["siswa-in-class", idKelas],
-    queryFn: async () => {
+    queryKey: [
+      "siswa-in-class",
+      idKelas,
+      currentPage,
+      itemsPerPage,
+      searchQuery,
+    ],
+    queryFn: async (): Promise<ApiResponse> => {
       if (!idKelas || idKelas <= 0) throw new Error("ID Kelas tidak valid");
-      const res = await GetSiswaIntoClass(idKelas);
-      return res.data as StudentRowTable[];
+      
+      const res = await GetSiswaIntoClass({
+        classroomId: idKelas,
+        page: currentPage,
+        limit: itemsPerPage,
+        query: searchQuery,
+      });
+
+      return res as ApiResponse;
     },
     enabled: !!idKelas && idKelas > 0,
-    staleTime: 5 * 60 * 1000,
+    staleTime: 2 * 60 * 1000,
+    placeholderData: keepPreviousData,
   });
 
-  // Transformasi data dengan use cases
+  const rawDataFromApi = apiResponse?.data || [];
+
   const transformedData = useMemo(() => {
-    if (!rawDataSiswa) return [];
+    return [...rawDataFromApi];
+  }, [rawDataFromApi]);
 
-    let processedData = [...rawDataSiswa];
+  const handleSearch = useCallback((query: string) => {
+    setSearchQuery(query);
+    setCurrentPage(1);
+  }, []);
 
-    // Filter data
-    if (searchQuery.trim()) {
-      processedData = filterUseCase.execute(processedData, searchQuery);
-    }
+  const handlePageChange = useCallback((page: number) => {
+    setCurrentPage(page);
+  }, []);
 
-    // Sort data
-    processedData = sortUseCase.execute(processedData, sortBy, sortDirection);
+  const formatStudent = useCallback(
+    (student: Student) => {
+      return formatUseCase.execute(student);
+    },
+    [formatUseCase]
+  );
 
-    return processedData;
-  }, [rawDataSiswa, searchQuery, sortBy, sortDirection, filterUseCase, sortUseCase]);
+  const validateStudent = useCallback(
+    (student: Partial<Student>) => {
+      return validateUseCase.execute(student);
+    },
+    [validateUseCase]
+  );
 
-  // Format individual student untuk display
-  const formatStudent = (student: StudentRowTable) => {
-    return formatUseCase.execute(student);
-  };
+  const prefetchSiswaData = useCallback(
+    (
+      prefetchIdKelas: number,
+      prefetchPage: number = 1,
+      prefetchSearch: string = ""
+    ) => {
+      queryClient.prefetchQuery({
+        queryKey: [
+          "siswa-in-class",
+          prefetchIdKelas,
+          prefetchPage,
+          itemsPerPage,
+          prefetchSearch,
+        ],
+        queryFn: async (): Promise<ApiResponse> => {
+          const res = await GetSiswaIntoClass({
+            classroomId: prefetchIdKelas,
+            page: prefetchPage,
+            limit: itemsPerPage,
+            query: prefetchSearch,
+          });
+          return res as ApiResponse;
+        },
+      });
+    },
+    [queryClient, itemsPerPage]
+  );
 
-  // Validasi student data
-  const validateStudent = (student: Partial<StudentRowTable>) => {
-    return validateUseCase.execute(student);
-  };
-
-  // Prefetch data untuk optimasi
-  const prefetchSiswaData = (prefetchIdKelas: number) => {
-    queryClient.prefetchQuery({
-      queryKey: ["siswa-in-class", prefetchIdKelas],
-      queryFn: async () => {
-        const res = await GetSiswaIntoClass(prefetchIdKelas);
-        return res.data;
-      },
-    });
-  };
-
-  // Invalidate cache
-  const invalidateSiswaData = () => {
+  const invalidateSiswaData = useCallback(() => {
     queryClient.invalidateQueries({ queryKey: ["siswa-in-class"] });
-  };
+  }, [queryClient]);
+
+  const isSearching = searchQuery.trim().length > 0;
 
   return {
-    // Raw data dari API
-    rawDataSiswa,
-    
-    // Data yang sudah ditransformasi dengan use cases
-    dataSiswa: transformedData,
-    
-    // Status query
-    isLoading,
-    isError,
-    error,
+    // State
+    searchQuery,
+    currentPage,
+    itemsPerPage,
+
+    // Actions
+    setSearchQuery: handleSearch,
+    setCurrentPage: handlePageChange,
     refetch,
-    
-    // Use case functions
+
+    // Data
+    rawDataSiswa: rawDataFromApi,
+    allStudents: transformedData,
+    paginatedStudents: transformedData,
+
     formatStudent,
     validateStudent,
-    
+
     // Cache management
     prefetchSiswaData,
     invalidateSiswaData,
-    
-    // Metadata
-    totalSiswa: transformedData.length,
-    hasSiswa: transformedData.length > 0,
+
+    totalPages: apiResponse?.totalPages || 0,
+    visibleCount: transformedData.length,
+    totalCount: apiResponse?.totalData || 0,
+    hasData: transformedData.length > 0,
+    isSearching,
+
+    // Status
+    isLoading,
+    isError,
+    error,
   };
 };

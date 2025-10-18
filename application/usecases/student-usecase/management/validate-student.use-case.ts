@@ -1,7 +1,7 @@
-import { StudentRowTable } from "@/types/student.types";
+import { Student } from "@/types/student.types";
 
 export class ValidateStudentUseCase {
-  execute(student: Partial<StudentRowTable>): {
+  execute(student: Partial<Student>): {
     isValid: boolean;
     errors: string[];
   } {
