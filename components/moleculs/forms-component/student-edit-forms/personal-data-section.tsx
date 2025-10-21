@@ -29,6 +29,7 @@ const PersonalDataSection = ({
                     label="Email"
                     placeholder="Masukkan email siswa"
                     type="email"
+                    isDisabled
                     value={formData.emailSiswa}
                     onValueChange={(value) => onInputChange('emailSiswa', value)}
                 />

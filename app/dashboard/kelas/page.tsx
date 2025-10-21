@@ -7,6 +7,7 @@ import React from 'react'
 
 interface KelasType {
   id: number,
+  kelasId: number,
   namaKelas: string,
   jumlah_siswa: number,
   waliKelas: string
@@ -52,7 +53,7 @@ const Page = () => {
             namaKelas={kelas.namaKelas}
             jumlahSiswa={kelas.jumlah_siswa}
             waliKelas={kelas.waliKelas ? kelas.waliKelas : 'Anonymous'}
-            onDetail={() => handleDetailKelas(kelas.id)}
+            onDetail={() => handleDetailKelas(kelas.kelasId)}
           />
         ))}
       </div>

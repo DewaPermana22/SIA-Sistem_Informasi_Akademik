@@ -5,7 +5,7 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import { GetSiswaIntoClass } from "@/application/services/siswa_service";
+import { GetSiswaIntoClass, removeSiswaFromClass } from "@/application/services/siswa_service";
 import { FormatStudentDisplayUseCase } from "@/application/usecases/student-usecase/management/format-student-display.use-case";
 import { ValidateStudentUseCase } from "@/application/usecases/student-usecase/management/validate-student.use-case";
 

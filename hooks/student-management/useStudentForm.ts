@@ -1,30 +1,59 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { StudentFormData } from "@/types/student.types";
 import { usePhotoUpload } from "./usePhotoUpload";
 import { useNavigationWithProgress } from "../useNavigationWithProgress";
 import { useDetailDataSiswa } from "../datasource/siswa/useDetailDataSiswa";
+import { useStudentMutation } from "../mutation/data-siswa-mutation";
+import { useParams } from "next/navigation";
+
+const initialFormData: StudentFormData = {
+  namaSiswa: "",
+  emailSiswa: "",
+  nisn: "",
+  nis: "",
+  jenisKelamin: "",
+  tempatTanggalLahir: "",
+  agama: "",
+  noHp: "",
+  alamat: "",
+  namaAyah: "",
+  namaIbu: "",
+  angkatan: "",
+  foto: null,
+};
 
 export const useStudentForm = () => {
   const router = useNavigationWithProgress();
-  const {detailDataSiswa} = useDetailDataSiswa();
-  
-  const [formData, setFormData] = useState<StudentFormData>({
-    namaSiswa: detailDataSiswa ? detailDataSiswa.namaSiswa : "",
-    emailSiswa: "",
-    nisn: "",
-    nis: "",
-    jenisKelamin: "",
-    tempatTanggalLahir: "",
-    agama: "",
-    noHp: "",
-    alamat: "",
-    namaAyah: "",
-    namaIbu: "",
-    angkatan: "",
-    foto: null,
-  });
+  const params = useParams();
 
+  const siswaId = params.siswa_id ? Number(params.siswa_id) : null;
+  console.log(siswaId);
+  const { detailDataSiswa, isLoadingDetailSiswa } = useDetailDataSiswa();
+  const { updateStudentAsync, isUpdating } = useStudentMutation();
+
+  const [formData, setFormData] = useState<StudentFormData>(initialFormData);
   const { fileState, handleFileChange, handleRemovePhoto } = usePhotoUpload();
+
+  useEffect(() => {
+    if (detailDataSiswa) {
+      console.log("Loading student data:", detailDataSiswa);
+      setFormData({
+        namaSiswa: detailDataSiswa.namaSiswa || "",
+        emailSiswa: detailDataSiswa.emailSiswa || "",
+        nisn: detailDataSiswa.nisn || "",
+        nis: detailDataSiswa.nis || "",
+        jenisKelamin: detailDataSiswa.jenisKelamin || "",
+        tempatTanggalLahir: detailDataSiswa.tempatTanggalLahir || "",
+        agama: detailDataSiswa.agama || "",
+        noHp: detailDataSiswa.noHp || "",
+        alamat: detailDataSiswa.alamat || "",
+        namaAyah: detailDataSiswa.namaAyah || "",
+        namaIbu: detailDataSiswa.namaIbu || "",
+        angkatan: detailDataSiswa.angkatan || "",
+        foto: detailDataSiswa.foto || null,
+      });
+    }
+  }, [detailDataSiswa]);
 
   const handleInputChange = useCallback(
     (field: keyof StudentFormData, value: string) => {
@@ -52,18 +81,30 @@ export const useStudentForm = () => {
     []
   );
 
-  const handleSubmit = useCallback((e : React.FormEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-     
-    const finalData = {
-      ...formData,
-      foto: fileState.file,
-    };
-    console.log("Student data to update:", finalData);
-    alert("Form submitted! Check console for data.");
-    // TODO: Implement API submission
-  }, [formData, fileState.file]);
+  const handleSubmit = useCallback(
+    async (e: React.FormEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      if (!siswaId) {
+        console.error("Student ID not found");
+        return;
+      }
+
+      try {
+        const finalData = {
+          ...formData,
+          foto: fileState.file || formData.foto,
+        };
+
+        await updateStudentAsync({ siswaId, data: finalData });
+        router.back();
+      } catch (error) {
+        console.error("Failed to update student:", error);
+      }
+    },
+    [formData, fileState.file, siswaId, updateStudentAsync, router]
+  );
 
   const handleBack = useCallback(() => {
     router.back();
@@ -82,6 +123,8 @@ export const useStudentForm = () => {
   return {
     formData,
     fileState,
+    isLoadingDetailSiswa,
+    isSubmitting: isUpdating,
     handleInputChange,
     handleSelectChange,
     handleSubmit,

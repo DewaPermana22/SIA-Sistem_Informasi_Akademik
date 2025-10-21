@@ -4,8 +4,8 @@ import { Input } from '@heroui/input'
 import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader } from '@heroui/modal'
 import { MailCheck, UserIcon } from 'lucide-react'
 import React from 'react'
-import { useAddSiswa } from '@/hooks/mutation/data-siswa-mutation'
 import { addToast } from '@heroui/toast'
+import { useStudentMutation } from '@/hooks/mutation/data-siswa-mutation'
 
 interface AddSiswaModalProps extends ModalPropsType {
     idKelas: number;
@@ -19,30 +19,15 @@ const AddSiswaModal = ({ isOpen, onClose, idKelas }: AddSiswaModalProps) => {
         email: ''
     });
 
-    const { addSiswaAsync, isLoading, isSuccess, isError, error, reset } = useAddSiswa(idKelas);
+    const { addSiswaAsync, isLoading } = useStudentMutation(idKelas);
 
     React.useEffect(() => {
         if (isOpen) {
-            reset();
-        } else {
             setUsername('');
             setEmail('');
             setErrors({ username: '', email: '' });
         }
-    }, [isOpen, reset]);
-
-    React.useEffect(() => {
-        if (isSuccess && isOpen) {
-            addToast({
-                title: 'Berhasil!',
-                description: 'Siswa berhasil ditambahkan',
-                color: 'success',
-                isClosing: true,
-            });
-            onClose();
-        }
-        reset();
-    }, [isSuccess, isOpen, onClose]);
+    }, [isOpen]);
 
     const validateEmail = (email: string): boolean => {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -107,11 +92,32 @@ const AddSiswaModal = ({ isOpen, onClose, idKelas }: AddSiswaModalProps) => {
         }
 
         try {
-            await addSiswaAsync({
-                username: username.trim(),
-                email: email.trim(),
-                kelasId: idKelas,
-            });
+            await addSiswaAsync(
+                {
+                    username: username.trim(),
+                    email: email.trim(),
+                    kelasId: idKelas,
+                },
+                {
+                    onSuccess: () => {
+                        addToast({
+                            title: 'Berhasil!',
+                            description: 'Siswa berhasil ditambahkan',
+                            color: 'success',
+                            isClosing: true,
+                        });
+                        onClose();
+                    },
+                    onError: (error) => {
+                        addToast({
+                            title: 'Gagal!',
+                            description: error.message || 'Terjadi kesalahan saat menambahkan siswa',
+                            color: 'danger',
+                            isClosing: true,
+                        });
+                    }
+                }
+            );
         } catch (error) {
             console.error('Submit error:', error);
         }
@@ -121,16 +127,6 @@ const AddSiswaModal = ({ isOpen, onClose, idKelas }: AddSiswaModalProps) => {
         email.trim() !== '' &&
         !errors.username &&
         !errors.email;
-
-    if (isError && error) {
-        addToast({
-            title: 'Gagal!',
-            description: (error as Error).message || 'Terjadi kesalahan saat menambahkan siswa',
-            color: 'danger',
-            isClosing: true,
-        });
-        reset();
-    }
 
     return (
         <Modal isOpen={isOpen} onClose={onClose} isDismissable={!isLoading}>

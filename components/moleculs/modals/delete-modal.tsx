@@ -6,10 +6,11 @@ interface deletModalProps {
     isOpen: boolean,
     title: string,
     descriptionText: string,
-    onClose: () => void
+    onClose: () => void,
+    onSubmit: () => void
 }
 
-const DeleteModal = ({ isOpen, title, descriptionText, onClose }: deletModalProps) => {
+const DeleteModal = ({ isOpen, title, descriptionText, onClose, onSubmit }: deletModalProps) => {
   return (
     <Modal isOpen={isOpen} onClose={onClose}>
         <ModalContent>
@@ -20,7 +21,7 @@ const DeleteModal = ({ isOpen, title, descriptionText, onClose }: deletModalProp
                 <p className='text-sm text-gray-600 text-justify'>{descriptionText}</p>
             </ModalBody>
             <ModalFooter>
-                <Button className='bg-[var(--blue)] text-white' onPress={onClose}>Hapus</Button>
+                <Button className='bg-[var(--blue)] text-white' onPress={onSubmit}>Hapus</Button>
                 <Button color='danger' onPress={onClose}>Batal</Button>
             </ModalFooter>
         </ModalContent>

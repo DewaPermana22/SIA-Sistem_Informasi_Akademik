@@ -4,13 +4,21 @@ import { Avatar } from "@heroui/avatar";
 import { UserIcon } from "lucide-react";
 import { Student } from '@/types/student.types';
 import { StudentActionCell } from './student-action-cells';
+import { formatGender } from '@/libs/utils/gender_format';
 
 const url_avatar = process.env.NEXT_PUBLIC_AVATAR_BASE_URL;
 
-export const renderStudentCell = (
-    student: Student,
-    columnKey: keyof Student,
-) => {
+interface StudentCellRendererProps {
+    student: Student;
+    columnKey: keyof Student;
+    onDelete?: (student: Student) => void;
+}
+
+export const StudentCellRenderer: React.FC<StudentCellRendererProps> = ({
+    student,
+    columnKey,
+    onDelete
+}) => {
     switch (columnKey) {
         case "namaSiswa":
             return (
@@ -40,14 +48,18 @@ export const renderStudentCell = (
             return <span className="text-sm font-medium">{student.nis || "-"}</span>;
 
         case "jenisKelamin":
-            const jenisKelamin = student.jenisKelamin?.toLowerCase();
+            const jenisKelamin = formatGender(student.jenisKelamin);
+            const isPrimary = jenisKelamin === "Laki-laki";
+
             return (
                 <Chip
-                    color={jenisKelamin === "laki-laki" ? "primary" : "secondary"}
-                    size="sm"
-                    variant="flat"
+                    color={isPrimary ? "primary" : "secondary"}
+                    variant="solid"
+                    size='sm'
+                    className={`text-center w-full ${!isPrimary ? 'bg-pink-500 text-white' : ''
+                        }`}
                 >
-                    {student.jenisKelamin || "-"}
+                    {jenisKelamin || "-"}
                 </Chip>
             );
 
@@ -58,15 +70,8 @@ export const renderStudentCell = (
                 </Chip>
             );
 
-        case "alamat":
-            return (
-                <span className="text-sm max-w-xs truncate" title={student.alamat}>
-                    {student.alamat || "-"}
-                </span>
-            );
-
         case "action":
-            return <StudentActionCell student={student} />;
+            return <StudentActionCell row={student} onDelete={onDelete} />;
 
         default:
             return student[columnKey] ? String(student[columnKey]) : "-";

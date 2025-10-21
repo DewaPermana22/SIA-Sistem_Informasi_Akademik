@@ -1,5 +1,5 @@
 'use client'
-import React, { useCallback, useRef } from 'react'
+import React, { useRef } from 'react'
 import { ProtectedRoute } from '@/components/Guard/ProtectedRoute'
 import HeaderDashboardPages from '@/components/atoms/dashboard/header-dashboard'
 import { Button } from '@heroui/button'
@@ -12,12 +12,14 @@ import ParentDataSection from '@/components/moleculs/forms-component/student-edi
 import AcademicDataSection from '@/components/moleculs/forms-component/student-edit-forms/academic-data-section'
 import ActionButtons from '@/components/moleculs/forms-component/student-edit-forms/action-button'
 
-const page = () => {
+const Page = () => {
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const {
     formData,
     fileState,
+    isLoadingDetailSiswa,
+    isSubmitting,
     handleInputChange,
     handleSelectChange,
     handleSubmit,
@@ -25,6 +27,18 @@ const page = () => {
     handleFileUpload,
     handleRemovePhoto
   } = useStudentForm()
+
+  if (isLoadingDetailSiswa) {
+    return (
+      <ProtectedRoute allowedRoles={[2]}>
+        <main className="flex flex-col gap-7">
+          <div className="flex justify-center items-center min-h-[400px]">
+            <p>Memuat data siswa...</p>
+          </div>
+        </main>
+      </ProtectedRoute>
+    )
+  }
 
   return (
     <ProtectedRoute allowedRoles={[2]}>
@@ -39,6 +53,7 @@ const page = () => {
             className="bg-[var(--blue)] text-white"
             startContent={<ArrowBigLeftDashIcon size={20} />}
             onPress={handleBack}
+            isDisabled={isSubmitting}
           >
             Kembali
           </Button>
@@ -53,7 +68,7 @@ const page = () => {
           />
           <PersonalDataSection
             formData={formData}
-            onInputChange={handleInputChange} 
+            onInputChange={handleInputChange}
             onSelectChange={handleSelectChange}
           />
           <ParentDataSection
@@ -66,6 +81,7 @@ const page = () => {
           />
           <ActionButtons
             onBack={handleBack}
+            isLoading={isSubmitting}
           />
         </Form>
       </main>
@@ -73,4 +89,4 @@ const page = () => {
   )
 }
 
-export default page
+export default Page
