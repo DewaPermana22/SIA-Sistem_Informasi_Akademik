@@ -6,7 +6,7 @@ import Sidebar from "@/components/moleculs/Sidebar";
 import { ProtectedRoute } from "@/components/Guard/ProtectedRoute";
 import { useAppDispatch, useAppSelector } from "@/hooks/useAppDispatch";
 import { setActiveMenu, expandSection } from "@/libs/features/MenuSlice";
-import LogoutModal from "@/components/moleculs/modals/logout-modal";
+import LogoutModal from "@/components/moleculs/modals/application-modal/logout-modal";
 import { closeModals } from "@/libs/features/ModalSlice";
 import { useLogoutMutation } from "@/hooks/mutation/authtentication-mutation";
 import NavbarDashboard from "@/components/moleculs/navbar-dashboard";

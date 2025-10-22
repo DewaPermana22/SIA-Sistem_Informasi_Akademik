@@ -7,9 +7,10 @@ import { useStudentMutation } from '@/hooks/mutation/data-siswa-mutation';
 import { useParams } from 'next/navigation';
 import { studentColumns } from '@/components/moleculs/tables/table-columns/student-table-columns';
 import { StudentCellRenderer } from '@/components/moleculs/tables/table-cells/students/student-cell-renderer';
-import DeleteModal from '@/components/moleculs/modals/delete-modal';
+import DeleteModal from '@/components/moleculs/modals/application-modal/delete-modal';
 import { BaseTable } from './base/base-table';
 import { addToast } from '@heroui/toast';
+import StudentDetailModal from '@/components/moleculs/modals/student/student-detail-modal';
 
 const TableDataSiswa = () => {
   const { id } = useParams();
@@ -20,6 +21,7 @@ const TableDataSiswa = () => {
   const { deleteStudentAsync } = useStudentMutation(kelasId);
 
   const [studentToDelete, setStudentToDelete] = useState<Student | null>(null);
+  const [selectedStudent, setSelectedStudent] = useState<Student | null>(null); // TAMBAHKAN
 
   const {
     paginatedStudents,
@@ -31,6 +33,8 @@ const TableDataSiswa = () => {
     totalCount,
     visibleCount,
     isLoading,
+    isNotFound,
+    isFetching,
     refetch,
   } = useStudentData({
     idKelas: kelasId,
@@ -70,6 +74,16 @@ const TableDataSiswa = () => {
     setStudentToDelete(null);
   };
 
+  const handleRowClick = (student: Student) => {
+    setSelectedStudent(student);
+    dispatch(openModals('student_detail_modal'));
+  };
+
+  const handleCloseMdalDetail = () => {
+    dispatch(closeModals("student_detail_modal"))
+    setSelectedStudent(null);
+  }
+
   const columns = useMemo(() =>
     studentColumns.map(col => ({
       ...col,
@@ -98,7 +112,10 @@ const TableDataSiswa = () => {
         totalCount={totalCount}
         visibleCount={visibleCount}
         onRefresh={refetch}
+        isFetching={isFetching}
+        isNotFound={isNotFound}
         onAdd={openModalAddStudent}
+        onRowAction={handleRowClick}
         addButtonText="Tambah Siswa"
         searchPlaceholder="Cari siswa..."
         emptyMessage="Tidak ada data siswa"
@@ -112,6 +129,8 @@ const TableDataSiswa = () => {
         descriptionText={`Apakah anda yakin ingin menghapus data siswa ${studentToDelete?.namaSiswa}?`}
         onClose={handleCloseModal}
       />
+
+      <StudentDetailModal studentId={Number(selectedStudent?.siswaId)} isOpen={modal.student_detail_modal} onClose={handleCloseMdalDetail} />
     </>
   );
 };

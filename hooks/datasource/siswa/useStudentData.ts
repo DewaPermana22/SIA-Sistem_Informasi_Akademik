@@ -1,11 +1,14 @@
 import { ApiResponse, Student } from "@/types/student.types";
 import { useState, useMemo, useCallback } from "react";
+import { useDebounce } from "use-debounce";
 import {
   keepPreviousData,
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import { GetSiswaIntoClass, removeSiswaFromClass } from "@/application/services/siswa_service";
+import {
+  GetSiswaIntoClass,
+} from "@/application/services/siswa_service";
 import { FormatStudentDisplayUseCase } from "@/application/usecases/student-usecase/management/format-student-display.use-case";
 import { ValidateStudentUseCase } from "@/application/usecases/student-usecase/management/validate-student.use-case";
 
@@ -26,6 +29,8 @@ export const useStudentData = ({
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage] = useState(initialItemsPerPage);
 
+  const [debouncedSearchQuery] = useDebounce(searchQuery, 500);
+
   // use case
   const formatUseCase = useMemo(() => new FormatStudentDisplayUseCase(), []);
   const validateUseCase = useMemo(() => new ValidateStudentUseCase(), []);
@@ -33,6 +38,7 @@ export const useStudentData = ({
   const {
     data: apiResponse,
     isLoading,
+    isFetching,
     isError,
     error,
     refetch,
@@ -42,16 +48,16 @@ export const useStudentData = ({
       idKelas,
       currentPage,
       itemsPerPage,
-      searchQuery,
+      debouncedSearchQuery,
     ],
     queryFn: async (): Promise<ApiResponse> => {
       if (!idKelas || idKelas <= 0) throw new Error("ID Kelas tidak valid");
-      
+
       const res = await GetSiswaIntoClass({
         classroomId: idKelas,
         page: currentPage,
         limit: itemsPerPage,
-        query: searchQuery,
+        query: debouncedSearchQuery,
       });
 
       return res as ApiResponse;
@@ -123,6 +129,7 @@ export const useStudentData = ({
   }, [queryClient]);
 
   const isSearching = searchQuery.trim().length > 0;
+  const isNotFound = isSearching && !isFetching && transformedData.length === 0;
 
   return {
     // State
@@ -152,9 +159,11 @@ export const useStudentData = ({
     totalCount: apiResponse?.totalData || 0,
     hasData: transformedData.length > 0,
     isSearching,
+    isNotFound,
 
     // Status
     isLoading,
+    isFetching,
     isError,
     error,
   };

@@ -2,8 +2,8 @@
 
 import HeaderDashboardPages from '@/components/atoms/dashboard/header-dashboard';
 import { ProtectedRoute } from '@/components/Guard/ProtectedRoute';
-import AddSiswaModal from '@/components/moleculs/modals/add-siswa-modal';
-import DeleteModal from '@/components/moleculs/modals/delete-modal';
+import AddSiswaModal from '@/components/moleculs/modals/student/add-siswa-modal';
+import DeleteModal from '@/components/moleculs/modals/application-modal/delete-modal';
 import TableDataSiswa from '@/components/organism/tables/table-data-siswa';
 import { useKelas } from '@/hooks/datasource/useKelas';
 import { useAppDispatch, useAppSelector } from '@/hooks/useAppDispatch';

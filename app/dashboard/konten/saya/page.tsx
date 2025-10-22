@@ -2,7 +2,7 @@
 
 import HeaderDashboardPages from '@/components/atoms/dashboard/header-dashboard'
 import { ProtectedRoute } from '@/components/Guard/ProtectedRoute';
-import DeleteModal from '@/components/moleculs/modals/delete-modal';
+import DeleteModal from '@/components/moleculs/modals/application-modal/delete-modal';
 import TableBerita, { Column, Row } from '@/components/organism/tables/table-berita';
 import { useBerita } from '@/hooks/datasource/useBerita';
 import { useAppDispatch, useAppSelector } from '@/hooks/useAppDispatch';

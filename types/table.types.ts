@@ -10,6 +10,7 @@ export interface BaseTableProps<T> {
   columns: BaseColumnConfig<T>[];
   data: T[];
   isLoading?: boolean;
+  isNotFound? : boolean;
   searchQuery?: string;
   onSearchChange?: (query: string) => void;
   currentPage?: number;
@@ -25,4 +26,6 @@ export interface BaseTableProps<T> {
   loadingMessage?: string;
   onRowAction?: (item: T) => void;
   selectionMode?: "single" | "multiple" | "none";
+  isFetching? : boolean;
+  notFoundMessage? : string;
 }

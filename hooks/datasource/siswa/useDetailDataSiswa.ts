@@ -5,9 +5,12 @@ import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 import { useEffect } from "react";
 
-export const useDetailDataSiswa = () => {
+export const useDetailDataSiswa = (anotherId? : number | null) => {
     const { siswa_id } = useParams();
-    const idSiswa = Number(siswa_id);
+    let idSiswa = Number(siswa_id);
+    if (anotherId != null && siswa_id == null) {
+      idSiswa = Number(anotherId)
+    }
 
     const {
     data: detailDataSiswa,

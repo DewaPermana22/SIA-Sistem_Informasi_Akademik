@@ -11,6 +11,8 @@ export function BaseTable<T extends { id: number | string }>({
     columns,
     data,
     isLoading = false,
+    isFetching = false,
+    isNotFound = false,
     searchQuery = "",
     onSearchChange,
     currentPage = 1,
@@ -24,6 +26,7 @@ export function BaseTable<T extends { id: number | string }>({
     searchPlaceholder = "Cari...",
     emptyMessage = "Tidak ada data",
     loadingMessage = "Memuat data...",
+    notFoundMessage = "Data tidak ditemukan",
     onRowAction,
     selectionMode = "none",
 }: BaseTableProps<T>) {
@@ -36,18 +39,26 @@ export function BaseTable<T extends { id: number | string }>({
         return item[columnKey] ? String(item[columnKey]) : "-";
     };
 
+    const showLoading = isLoading || isFetching;
+    const getEmptyMessage = () => {
+        if (showLoading) return " ";
+        if (isNotFound) return notFoundMessage;
+        return emptyMessage;
+    };
 
     return (
         <Table
             topContent={
                 <div className="flex items-center justify-between gap-4">
-                    <Input
-                        placeholder={searchPlaceholder}
-                        value={searchQuery}
-                        startContent={<SearchIcon size={20} />}
-                        onValueChange={onSearchChange}
-                        className="max-w-md"
-                    />
+                    <div className="relative max-w-md w-full">
+                        <Input
+                            placeholder={searchPlaceholder}
+                            value={searchQuery}
+                            startContent={<SearchIcon size={20} />}
+                            onValueChange={onSearchChange}
+                            className="w-full"
+                        />
+                    </div>
                     <div className="flex gap-2 items-center flex-row-reverse">
                         {onRefresh && (
                             <Button
@@ -56,8 +67,8 @@ export function BaseTable<T extends { id: number | string }>({
                                 isIconOnly
                                 size="sm"
                                 title="Refresh"
-                                startContent={isLoading ? "" : <RefreshCw size={16} />}
-                                isLoading={isLoading}
+                                startContent={showLoading ? "" : <RefreshCw size={16} />}
+                                isLoading={showLoading}
                             />
                         )}
                         {onAdd && (
@@ -82,6 +93,7 @@ export function BaseTable<T extends { id: number | string }>({
                     <div className="overflow-hidden flex w-full justify-between items-center">
                         <p className="text-sm text-gray-500">
                             Menampilkan {visibleCount} dari {totalCount} data
+                            {isFetching && <span className="ml-2 text-indigo-600">• Memperbarui...</span>}
                         </p>
                         <Pagination
                             isCompact
@@ -110,9 +122,9 @@ export function BaseTable<T extends { id: number | string }>({
 
             <TableBody
                 items={data}
-                isLoading={isLoading}
+                isLoading={showLoading}
                 loadingContent={<Spinner label={loadingMessage} />}
-                emptyContent={isLoading ? " " : emptyMessage}
+                emptyContent={getEmptyMessage()}
             >
                 {(item) => (
                     <TableRow
@@ -130,4 +142,4 @@ export function BaseTable<T extends { id: number | string }>({
             </TableBody>
         </Table>
     );
-};
+}
